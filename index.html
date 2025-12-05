@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soccer Match Predictor</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a; /* Deep Black background */
+            color: #f0f0f0; /* Light text */
+        }
+        /* Custom scrollbar for aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22c55e; /* Green accent color */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 sm:p-8 flex flex-col items-center">
+
+    <!-- Main Container -->
+    <div class="w-full max-w-4xl bg-gray-900 shadow-2xl rounded-xl p-6 sm:p-10">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-green-400 mb-2">Match Outcome Predictor</h1>
+            <p class="text-gray-400">Input match data and see the computed probabilities.</p>
+        </header>
+
+        <!-- Screen 1: Input Form -->
+        <div id="input-screen" class="space-y-6">
+
+            <form id="prediction-form" class="space-y-8">
+
+                <!-- Team Data Input Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                    <!-- Team A Input Card -->
+                    <div class="bg-gray-800 p-6 rounded-lg border border-green-700 shadow-lg">
+                        <h2 class="text-2xl font-semibold mb-4 text-green-400">Team A (Home)</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="teamA-name" class="block text-sm font-medium text-gray-300">Team Name</label>
+                                <input type="text" id="teamA-name" value="Manchester Reds" required class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div>
+                                <label for="teamA-goals-scored" class="block text-sm font-medium text-gray-300">Goals Scored (Last 10 Games)</label>
+                                <input type="number" id="teamA-goals-scored" value="18" required min="0" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div>
+                                <label for="teamA-goals-conceded" class="block text-sm font-medium text-gray-300">Goals Conceded (Last 10 Games)</label>
+                                <input type="number" id="teamA-goals-conceded" value="10" required min="0" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div>
+                                <label for="teamA-injuries" class="block text-sm font-medium text-gray-300">Key Injuries (Number)</label>
+                                <input type="number" id="teamA-injuries" value="2" required min="0" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-green-500 focus:border-green-500">
+                            </div>
+                            <div>
+                                <label for="teamA-position" class="block text-sm font-medium text-gray-300">League Position</label>
+                                <input type="number" id="teamA-position" value="3" required min="1" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-green-500 focus:border-green-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team B Input Card -->
+                    <div class="bg-gray-800 p-6 rounded-lg border border-red-700 shadow-lg">
+                        <h2 class="text-2xl font-semibold mb-4 text-red-400">Team B (Away)</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="teamB-name" class="block text-sm font-medium text-gray-300">Team Name</label>
+                                <input type="text" id="teamB-name" value="Liverpool Blues" required class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-red-500 focus:border-red-500">
+                            </div>
+                            <div>
+                                <label for="teamB-goals-scored" class="block text-sm font-medium text-gray-300">Goals Scored (Last 10 Games)</label>
+                                <input type="number" id="teamB-goals-scored" value="15" required min="0" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-red-500 focus:border-red-500">
+                            </div>
+                            <div>
+                                <label for="teamB-goals-conceded" class="block text-sm font-medium text-gray-300">Goals Conceded (Last 10 Games)</label>
+                                <input type="number" id="teamB-goals-conceded" value="14" required min="0" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-red-500 focus:border-red-500">
+                            </div>
+                            <div>
+                                <label for="teamB-injuries" class="block text-sm font-medium text-gray-300">Key Injuries (Number)</label>
+                                <input type="number" id="teamB-injuries" value="0" required min="0" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-red-500 focus:border-red-500">
+                            </div>
+                            <div>
+                                <label for="teamB-position" class="block text-sm font-medium text-gray-300">League Position</label>
+                                <input type="number" id="teamB-position" value="7" required min="1" class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:ring-red-500 focus:border-red-500">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Head to Head Scores -->
+                <div class="bg-gray-800 p-6 rounded-lg shadow-lg">
+                    <h2 class="text-2xl font-semibold mb-4 text-yellow-400">Last 5 Head-to-Head Scores</h2>
+                    <p class="text-sm text-gray-400 mb-4">Enter scores in "Team A - Team B" format (e.g., 2-1). Newest first.</p>
+                    <div id="h2h-inputs" class="space-y-3">
+                        <input type="text" value="1-1" placeholder="Score 1 (A-B)" class="h2h-score mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-yellow-500 focus:border-yellow-500">
+                        <input type="text" value="2-3" placeholder="Score 2 (A-B)" class="h2h-score mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-yellow-500 focus:border-yellow-500">
+                        <input type="text" value="0-0" placeholder="Score 3 (A-B)" class="h2h-score mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-yellow-500 focus:border-yellow-500">
+                        <input type="text" value="4-1" placeholder="Score 4 (A-B)" class="h2h-score mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-yellow-500 focus:border-yellow-500">
+                        <input type="text" value="1-0" placeholder="Score 5 (A-B)" class="h2h-score mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white focus:ring-yellow-500 focus:border-yellow-500">
+                    </div>
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg shadow-lg transform transition duration-150 hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-green-500 focus:ring-opacity-50">
+                    Run Prediction Analysis
+                </button>
+            </form>
+
+            <!-- Adverts Button (outside the form) -->
+            <div class="text-center mt-6">
+                <a href="https://wa.me/250734837687" target="_blank" class="inline-block py-2 px-6 bg-gray-600 hover:bg-gray-700 text-sm text-white font-semibold rounded-full transition duration-150 transform hover:scale-[1.05]">
+                    Advertise on this web | Call/WhatsApp +250734837687
+                </a>
+            </div>
+        </div>
+
+        <!-- Screen 2: Loading & Results -->
+        <div id="result-screen" class="hidden text-center space-y-8 min-h-[400px] flex flex-col justify-center items-center">
+
+            <!-- Loading State -->
+            <div id="loading-state" class="space-y-4">
+                <svg class="animate-spin h-10 w-10 text-green-400 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="text-xl font-medium text-gray-300">Computing and calculating...</p>
+                <p class="text-sm text-gray-500">Analyzing complex match statistics and historical data.</p>
+            </div>
+
+            <!-- Results State -->
+            <div id="results-state" class="hidden w-full space-y-6">
+                <h2 class="text-3xl font-extrabold text-green-400">Prediction Complete!</h2>
+                <p class="text-lg text-gray-300">Based on the provided data, here is the simulated outcome analysis:</p>
+
+                <!-- Winner Prediction -->
+                <div class="bg-gray-800 p-6 rounded-lg shadow-xl border-t-4 border-yellow-500">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Match Outcome: Team Favoring to Win</h3>
+                    <p id="winner-text" class="text-4xl font-extrabold"></p>
+                </div>
+
+                <!-- Over/Under Prediction -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl border-t-4 border-teal-500">
+                        <h3 class="text-xl font-semibold text-teal-400 mb-2">Total Goals (2.5 Line)</h3>
+                        <p id="over-under-text" class="text-3xl font-extrabold"></p>
+                    </div>
+
+                    <!-- Correct Score Chances -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-xl border-t-4 border-indigo-500">
+                        <h3 class="text-xl font-semibold text-indigo-400 mb-2">Highest Correct Score Chances</h3>
+                        <p id="scores-text" class="text-2xl font-extrabold text-white"></p>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button onclick="resetApp()" class="mt-8 py-3 px-8 bg-gray-600 hover:bg-gray-700 text-white font-bold rounded-lg transition duration-150 transform hover:scale-[1.02]">
+                    &larr; Start New Analysis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.getElementById('prediction-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 1. Get Data from Form
+            const teamA = {
+                name: document.getElementById('teamA-name').value,
+                scored: parseInt(document.getElementById('teamA-goals-scored').value),
+                conceded: parseInt(document.getElementById('teamA-goals-conceded').value),
+                injuries: parseInt(document.getElementById('teamA-injuries').value),
+                position: parseInt(document.getElementById('teamA-position').value),
+            };
+
+            const teamB = {
+                name: document.getElementById('teamB-name').value,
+                scored: parseInt(document.getElementById('teamB-goals-scored').value),
+                conceded: parseInt(document.getElementById('teamB-goals-conceded').value),
+                injuries: parseInt(document.getElementById('teamB-injuries').value),
+                position: parseInt(document.getElementById('teamB-position').value),
+            };
+
+            const h2hScores = Array.from(document.querySelectorAll('.h2h-score'))
+                .map(input => input.value.trim())
+                .filter(score => score)
+                .map(score => {
+                    const parts = score.split('-').map(p => parseInt(p.trim()));
+                    return { a: parts[0], b: parts[1] };
+                });
+
+            // 2. Hide Input Screen, Show Result Screen (Loading)
+            document.getElementById('input-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('loading-state').classList.remove('hidden');
+            document.getElementById('results-state').classList.add('hidden');
+
+            // 3. Start 6-second Computing Timer
+            setTimeout(() => {
+                // 4. Run Simulated Prediction Logic
+                const prediction = simulatePrediction(teamA, teamB, h2hScores);
+
+                // 5. Display Results
+                document.getElementById('loading-state').classList.add('hidden');
+                document.getElementById('results-state').classList.remove('hidden');
+
+                document.getElementById('winner-text').innerHTML = prediction.winnerText;
+                document.getElementById('over-under-text').textContent = prediction.overUnder;
+                document.getElementById('scores-text').textContent = prediction.correctScores;
+
+            }, 6000); // 6000 milliseconds = 6 seconds
+        });
+
+        // Simple function to reset the app back to the input screen
+        function resetApp() {
+            document.getElementById('input-screen').classList.remove('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+        }
+
+        // --- Simulated Prediction Algorithm ---
+        function simulatePrediction(teamA, teamB, h2hScores) {
+            // Weights for different factors
+            const W_GD = 3; // Goal Difference
+            const W_POS = 2; // League Position (lower is better)
+            const W_INJ = -1; // Injuries (negative impact)
+            const W_H2H = 1.5; // Head-to-Head
+
+            // Normalize H2H performance (A wins vs B wins)
+            let h2hScoreA = 0;
+            let h2hScoreB = 0;
+            let totalGoals = 0;
+
+            h2hScores.forEach(score => {
+                if (score.a > score.b) h2hScoreA += W_H2H;
+                else if (score.b > score.a) h2hScoreB += W_H2H;
+                totalGoals += score.a + score.b;
+            });
+
+            const avgH2hGoals = totalGoals / h2hScores.length;
+
+            // Calculate Goal Difference (Scored - Conceded)
+            const gdA = (teamA.scored - teamA.conceded);
+            const gdB = (teamB.scored - teamB.conceded);
+
+            // Calculate Composite Score (Lower is better for Position)
+            const scoreA = (gdA * W_GD) - (teamA.position * W_POS) + (teamA.injuries * W_INJ) + h2hScoreA;
+            const scoreB = (gdB * W_GD) - (teamB.position * W_POS) + (teamB.injuries * W_INJ) + h2hScoreB;
+
+            // --- 1. Winner Prediction ---
+            let winnerText;
+            if (scoreA > scoreB + 5) {
+                winnerText = `<span class="text-green-400">${teamA.name}</span> (75% Win Chance)`;
+            } else if (scoreB > scoreA + 5) {
+                winnerText = `<span class="text-red-400">${teamB.name}</span> (70% Win Chance)`;
+            } else if (Math.abs(scoreA - scoreB) < 2) {
+                winnerText = `<span class="text-gray-400">DRAW</span> (45% Draw Chance)`;
+            } else if (scoreA > scoreB) {
+                winnerText = `<span class="text-green-400">${teamA.name}</span> (55% Win Chance)`;
+            } else {
+                winnerText = `<span class="text-red-400">${teamB.name}</span> (50% Win Chance)`;
+            }
+
+            // --- 2. 2.5 Over/Under Prediction ---
+            // Calculate average goals per game based on last 10 games and H2H
+            const avgGoalsPerGame = (teamA.scored + teamB.scored) / 20 + avgH2hGoals / 2;
+            let overUnder;
+
+            if (avgGoalsPerGame > 3.0) {
+                overUnder = 'OVER 2.5 Goals (80% Probability)';
+            } else if (avgGoalsPerGame < 2.0) {
+                overUnder = 'UNDER 2.5 Goals (65% Probability)';
+            } else {
+                overUnder = 'Likely OVER 2.5 Goals (55% Probability)';
+            }
+
+            // --- 3. Correct Score Chances ---
+            let scores;
+            if (winnerText.includes(teamA.name)) {
+                scores = '2-1 (30%), 1-0 (20%), 2-0 (15%)';
+            } else if (winnerText.includes(teamB.name)) {
+                scores = '1-2 (35%), 0-1 (20%), 1-3 (10%)';
+            } else { // Draw
+                scores = '1-1 (45%), 0-0 (30%), 2-2 (15%)';
+            }
+
+
+            return { winnerText, overUnder, correctScores: scores };
+        }
+    </script>
+</body>
+</html>
